@@ -5,27 +5,6 @@ import time
 import threading
 import random
 
-# ==========================================================================================================================================
-#                                                           VERSION 0.2
-#   - Ajout des follower / subscrieber => OK
-#   - Lancement du serveur au démarrage du programme => OK
-#   - [CORRECTION] Ajout de la méthode add_reward() dans la classe player + sécurité si Bilbon n'est pas encore initialisé
-#   - [CORRECTION] Incrémentation du compteur de bières (add_beer) lors du reward "Bière"
-#   - [AJOUT] Scope channel:read:subscriptions + EventSub channel.subscribe & channel.subscription.message (inclut Prime)
-#
-#                                                           A FINALISER
-#   - Gerer si serveur ne ce lance pas
-#   - Gerer si reconnection serveur
-#   - Voir si deux tache en parallèle
-#   - Ajouter plus d'options
-#   - Ajouter des action !action pour demander l'état de bilbon
-#
-#   Action possible de Bilbon :     Si dodo et que si on le reveille avant la fin, il devient grincheux
-#                                   Si manger et que si on le derange avant la fin de son repas, il devient grincheux
-#                                   Si bière et que on lui offre une autre brière il sera très heureux, mais sa jauge d'ivresse
-#
-# ===========================================================================================================================================
-
 # --- Chargement des identifiants depuis data.txt ---
 if os.path.exists(r"D:\MIKAEL\04_ ELECTRONIQUE\PYTHON\TUTO\data.txt"):
     with open(r"D:\MIKAEL\04_ ELECTRONIQUE\PYTHON\TUTO\data.txt", "r+") as file:
@@ -49,8 +28,7 @@ else:
 app = Flask(__name__)
 secret = "MON_SECRET_EVENTSUB"
 
-ESP_IP = "192.168.1.36"     # IP locale de ton ESP matrice LED
-ESP_LAMP = "192.168.1.153"  # IP locale de ton ESP lampe
+ESP_IP = "192.168.1.XX"     # IP locale de ton ESP matrice LED
 
 # Instance globale du Tamagotchi (initialisée dans tamagochi_loop)
 Bilbon = None
@@ -206,21 +184,6 @@ def send_subscriber_to_esp(user):
             print(f"⚠️ ESP répondu {subscriber_request.status_code}")
     except Exception as e:
         print(f"❌ ESP injoignable : {e}")
-
-# ------------------------------------------------
-# Envoi au microcontrôleur Lampe (ESP8266)
-# ------------------------------------------------
-def send_lamp(color):
-    """Envoie une couleur à l'ESP lampe."""
-    try:
-        lamp_request = requests.post(f"http://{ESP_LAMP}/color", data={"color": color})
-        if lamp_request.status_code == 200:
-            print(f"✅ Commande '{color}' envoyée à l'ESP Lampe")
-        else:
-            print(f"⚠️ ESP répondu {lamp_request.status_code}")
-    except Exception as e:
-        print(f"❌ ESP injoignable : {e}")
-
 # ==============================
 #   CALLBACK (récupère token)
 # ==============================
@@ -310,8 +273,8 @@ def webhook():
                     send_reward_to_esp("Manger")
                 else:
                     send_reward_to_esp("Malade")
-            elif reward in ("blue", "white", "off", "green", "red"):
-                send_lamp(reward)
+            # elif reward in ("blue", "white", "off", "green", "red"):
+            #    send_lamp(reward)
 
         # --- SUB / RÉABONNEMENT (inclut Prime) ---
         elif sub_type in ("channel.subscribe", "channel.subscription.message"):
