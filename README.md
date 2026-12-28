@@ -2,7 +2,7 @@
 
 | Composant | Datasheet |
 | :--- | :--- |
-| **Adafruit MatrixPortal S3 (ESP32-S3)** | [Consulter le PDF](docs/datasheets/matrixportal-s3.pdf) |
+| **Adafruit MatrixPortal S3 (ESP32-S3)** | [Consulter le PDF](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-matrixportal-s3.pdf) |
 | **Panneau LED P3 (2121) 64x64 32S** | [Consulter le PDF](docs/datasheets/panneau-p3-64x64.pdf) |
 | **Alimentation Mean Well S-50-5** | [Consulter le PDF](docs/datasheets/s-50-5.pdf) |
 | **Breakout MicroSD Adafruit 4682** | [Consulter le PDF](docs/datasheets/adafruit-4682.pdf) |
